@@ -1,0 +1,36 @@
+server:
+    port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: payment-engine
+
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  data:
+    redis:
+      host: localhost
+      port: ${REDIS_PORT}
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties: 
+      hibernate: 
+        formatSql: true
+
+  rabbitmq:
+    host: localhost
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASS}
+    
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}
